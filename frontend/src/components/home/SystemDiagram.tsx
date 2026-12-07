@@ -10,7 +10,6 @@ function buildDomainNodes(domains: ResearchDomain[]) {
     return {
       id: domain.id,
       label: domain.name.en,
-      sublabel: `${domain.playerIds.length} orgs`,
       x: 50 + radius * Math.cos(rad),
       y: 50 + radius * Math.sin(rad),
       color: domain.color,
@@ -129,7 +128,7 @@ export function SystemDiagram({ domains, activeDomainId, onDomainClick }: System
               />
               {/* Label */}
               <motion.text
-                x={node.x} y={node.y - 0.5}
+                x={node.x} y={node.y}
                 textAnchor="middle"
                 dominantBaseline="middle"
                 className="font-semibold"
@@ -142,21 +141,6 @@ export function SystemDiagram({ domains, activeDomainId, onDomainClick }: System
                 transition={{ delay: 0.5 + i * 0.1 }}
               >
                 {node.label}
-              </motion.text>
-              {/* Sublabel */}
-              <motion.text
-                x={node.x} y={node.y + 1.8}
-                textAnchor="middle"
-                dominantBaseline="middle"
-                style={{
-                  fontSize: '1.3px',
-                  fill: isActive ? 'hsl(var(--muted-foreground))' : 'hsl(var(--muted-foreground) / 0.3)'
-                }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: isActive ? 0.7 : 0.3 }}
-                transition={{ delay: 0.6 + i * 0.1 }}
-              >
-                {node.sublabel}
               </motion.text>
               {/* Pulse ring for current */}
               {isCurrent && (

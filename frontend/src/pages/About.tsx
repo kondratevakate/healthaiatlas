@@ -143,7 +143,6 @@ const About = () => {
             {/* Text — z-10, narrow column */}
             <div className="relative z-10 max-w-md">
               <PageHeader
-                eyebrow="HealthAI Atlas"
                 title={t('nav.about')}
                 subtitle="Research and code by Kate Kondrateva — an independent mapping of the global healthcare AI ecosystem."
                 className="mb-0"

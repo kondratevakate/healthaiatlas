@@ -761,7 +761,78 @@ describe('design-system: page headers', () => {
     ).toEqual([]);
   });
 
-  // 8b. The "Back to Domains" button in Directory.tsx must use the
+  // 8b. A page eyebrow must not repeat the page's own title. An eyebrow that
+  //     says the same word as the h1 right below it ("Events" above "Events")
+  //     reads as a rendering bug, not as hierarchy. When the nav label and the
+  //     page title resolve to the same string, drop the eyebrow prop.
+  //
+  //     Resolution is static: string literals, t('key') (English entry from
+  //     LanguageContext), and the first non-locale literal of a ternary.
+  //     Values built from data (Directory's active domain name) are skipped —
+  //     they cannot be resolved without rendering the page.
+  const LANGUAGE_CONTEXT_TSX = join(PROJECT_ROOT, 'contexts', 'LanguageContext.tsx');
+
+  function readEnTranslations(): Record<string, string> {
+    const src = readFileSync(LANGUAGE_CONTEXT_TSX, 'utf8');
+    const out: Record<string, string> = {};
+    for (const m of src.matchAll(/'([\w.]+)':\s*\{\s*en:\s*'((?:[^'\\]|\\.)*)'/g)) {
+      out[m[1]] = m[2];
+    }
+    return out;
+  }
+
+  function normalise(s: string): string {
+    return s.replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function resolveProp(raw: string, en: Record<string, string>): string | null {
+    const value = raw.trim();
+    const literal = value.match(/^(['"])([\s\S]*)\1$/);
+    if (literal) return literal[2];
+    const key = value.match(/\bt\(\s*'([^']+)'\s*\)/);
+    if (key) return en[key[1]] ?? null;
+    if (value.startsWith('{')) {
+      for (const m of value.matchAll(/'([^']*)'/g)) {
+        if (m[1] === 'en' || m[1] === 'ar') continue;
+        return m[1];
+      }
+    }
+    return null;
+  }
+
+  it('no page eyebrow repeats its own title', () => {
+    const en = readEnTranslations();
+    // Guard: if the dictionary parse breaks, the test would pass vacuously.
+    expect(Object.keys(en).length, 'no translation keys parsed from LanguageContext').toBeGreaterThan(100);
+
+    const offenders: string[] = [];
+    const PROP_RE = (name: string) =>
+      new RegExp(`\\b${name}\\s*=\\s*("[^"]*"|'[^']*'|\\{[\\s\\S]*?\\})`);
+
+    for (const f of pageTsx) {
+      const src = stripCommentsOnly(readFileSync(f, 'utf8'));
+      for (const block of src.matchAll(/<PageHeader\b([\s\S]*?)\/>/g)) {
+        const eyebrowMatch = block[1].match(PROP_RE('eyebrow'));
+        const titleMatch = block[1].match(PROP_RE('title'));
+        if (!eyebrowMatch || !titleMatch) continue;
+        const eyebrow = resolveProp(eyebrowMatch[1], en);
+        const title = resolveProp(titleMatch[1], en);
+        if (eyebrow === null || title === null) continue;
+        if (normalise(eyebrow) === normalise(title)) {
+          offenders.push(`${rel(f)} — eyebrow "${eyebrow}" repeats the title "${title}"`);
+        }
+      }
+    }
+    expect(
+      offenders,
+      `A page eyebrow that repeats the page title adds no hierarchy — the two ` +
+        `lines render as the same word twice. Remove the eyebrow prop; the h1 ` +
+        `already names the page.\n\n` +
+        offenders.join('\n'),
+    ).toEqual([]);
+  });
+
+  // 8c. The "Back to Domains" button in Directory.tsx must use the
   //     t('nav.domains') translation key — not a hardcoded "Directory" string.
   //     This prevents label drift when the nav label is updated.
   it('Directory back-button uses t(\'nav.domains\') not hardcoded "Directory"', () => {

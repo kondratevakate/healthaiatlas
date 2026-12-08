@@ -1,8 +1,10 @@
 # Index of open-calls digests
 
+- 2026-12-08 — 3 calls (0 UAE, 0 MENA, 3 global, 0 accelerators, 0 CFPs)
 - 2026-12-07 — 3 calls (0 UAE, 0 MENA, 3 global, 0 accelerators, 0 CFPs)
 - 2026-12-06 — 5 calls (3 UAE, 0 MENA, 1 global, 1 accelerators, 0 CFPs)
 - 2026-12-05 — 2 calls (0 UAE, 0 MENA, 1 global, 1 accelerators, 0 CFPs)
+- 2026-12-04 — 5 calls (0 UAE, 0 MENA, 4 global, 0 accelerators, 1 CFPs)
 - 2026-12-02 — 2 calls (0 UAE, 0 MENA, 0 global, 0 accelerators, 2 CFPs)
 - 2026-12-01 — 1 calls (0 UAE, 0 MENA, 0 global, 0 accelerators, 1 CFPs)
 - 2026-11-30 — 2 calls (0 UAE, 0 MENA, 2 global, 0 accelerators, 0 CFPs)
@@ -14,6 +16,7 @@
 - 2026-11-23 — 3 calls (0 UAE, 0 MENA, 1 global, 1 accelerators, 1 CFPs)
 - 2026-11-22 — 12 calls (1 UAE, 0 MENA, 7 global, 3 accelerators, 1 CFPs)
 - 2026-11-21 — 4 calls (1 UAE, 0 MENA, 3 global, 0 accelerators, 0 CFPs)
+- 2026-11-19 — 3 calls (0 UAE, 0 MENA, 3 global, 0 accelerators, 0 CFPs)
 - 2026-11-18 — 3 calls (0 UAE, 0 MENA, 2 global, 1 accelerators, 0 CFPs)
 - 2026-11-17 — 5 calls (0 UAE, 0 MENA, 2 global, 0 accelerators, 3 CFPs)
 - 2026-11-16 — 8 calls (0 UAE, 0 MENA, 5 global, 2 accelerators, 1 CFPs)
@@ -68,5 +71,8 @@
 - 2026-09-14 — 5 calls (0 UAE, 0 MENA, 2 global, 3 accelerators, 0 CFPs)
 - 2026-09-13 — 5 calls (0 UAE, 0 MENA, 3 global, 2 accelerators, 0 CFPs)
 - 2026-09-10 — 7 calls (0 UAE, 0 MENA, 5 global, 0 accelerators, 2 CFPs)
+<<<<<<< HEAD
 - 2026-11-19 — 3 calls (0 UAE, 0 MENA, 3 global, 0 accelerators, 0 CFPs)
 - 2026-12-04 — 5 calls (0 UAE, 0 MENA, 4 global, 0 accelerators, 1 CFPs)
+=======
+>>>>>>> 9c9ff69 (routine: open calls digest 2026-12-08)

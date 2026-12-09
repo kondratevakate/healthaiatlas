@@ -1,5 +1,6 @@
 # Index of open-calls digests
 
+- 2026-12-09 — 2 calls (0 UAE, 0 MENA, 2 global, 0 accelerators, 0 CFPs)
 - 2026-12-08 — 3 calls (0 UAE, 0 MENA, 3 global, 0 accelerators, 0 CFPs)
 - 2026-12-07 — 3 calls (0 UAE, 0 MENA, 3 global, 0 accelerators, 0 CFPs)
 - 2026-12-06 — 5 calls (3 UAE, 0 MENA, 1 global, 1 accelerators, 0 CFPs)

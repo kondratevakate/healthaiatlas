@@ -11,6 +11,7 @@ import { useHideBootLoader } from "@/lib/bootLoader";
 
 // Pages. Index is the landing page and ships in the main bundle; every other
 // page is its own chunk, loaded on first visit, so the first load stays small.
+const AtlasGuide = lazy(() => import("./pages/AtlasGuide"));
 import Index from "./pages/Index";
 const Directory = lazy(() => import("./pages/Directory"));
 const About = lazy(() => import("./pages/About"));
@@ -104,6 +105,10 @@ const App = () => (
           <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <Suspense fallback={<RouteFallback />}>
             <Routes>
+              <Route path="/research" element={<AtlasGuide />} />
+              <Route path="/research/imaging-datasets" element={<AtlasGuide />} />
+              <Route path="/opportunities" element={<AtlasGuide />} />
+              <Route path="/insights" element={<AtlasGuide />} />
               <Route path="/" element={<Index />} />
               {/* /landing was shared externally (LinkedIn) but never existed */}
               <Route path="/landing" element={<RedirectHome />} />

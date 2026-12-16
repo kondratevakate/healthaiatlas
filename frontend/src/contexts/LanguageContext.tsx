@@ -14,6 +14,10 @@ const translations: Translations = {
   // Opportunities first (Open Calls = grants/funds/hackathons/etc — main traffic driver),
   // then analytical depth (Domains), then time-bound items (Events),
   // then the founder vertical (Toolkit), then the editorial channel (Atlas Notes).
+  'nav.explore': {en:'Explore',ar:'استكشف'},
+  'nav.research': {en:'Research',ar:'البحث'},
+  'nav.insights': {en:'Insights',ar:'تحليلات'},
+  'nav.opportunities': {en:'Opportunities',ar:'الفرص'},
   'nav.home': { en: 'Home', ar: 'الرئيسية' },
   'nav.opencalls': { en: 'Open Calls', ar: 'دعوات مفتوحة' },
   'nav.domains': { en: 'Domains', ar: 'المجالات' },

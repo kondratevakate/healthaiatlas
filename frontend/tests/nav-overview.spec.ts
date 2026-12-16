@@ -1,6 +1,6 @@
 // nav-overview.spec.ts ──────────────────────────────────────────────────────
 //
-// "Domains" and "Founder Toolkit" in the desktop header are both a link and a
+// "Explore" and "Founder Toolkit" in the desktop header are both a link and a
 // dropdown (src/components/layout/NavDropdown.tsx):
 //   • clicking the label (or Enter) opens the section's overview page;
 //   • hovering it (or Space / ArrowDown) opens the sub-section menu.
@@ -20,7 +20,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4173';
 
 const SECTIONS = [
-  { label: /^Domains/, path: '/directory', heading: /Domains/, firstItemHref: /\/directory\?domain=/ },
+  { label: /^Explore/, path: '/directory', heading: /Domains/, firstItemHref: /\/directory\?domain=/ },
   { label: /^Founder Toolkit/, path: '/founders', heading: /founder needs to know/i, firstItemHref: /\/founders\/markets/ },
 ];
 
@@ -58,7 +58,7 @@ for (const s of SECTIONS) {
 
 test('keyboard: ArrowDown opens the menu, Enter on the label opens the overview', async ({ page }) => {
   await page.goto(`${BASE_URL}/about`);
-  const domains = navLink(page, /^Domains/);
+  const domains = navLink(page, /^Explore/);
   await domains.focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('menuitem').first()).toBeVisible();
@@ -68,7 +68,7 @@ test('keyboard: ArrowDown opens the menu, Enter on the label opens the overview'
   await expect(page).toHaveURL(/\/directory$/);
 });
 
-test('Domains menu is left-aligned and sorted by last update', async ({ page }) => {
+test('Explore menu is left-aligned and sorted by last update', async ({ page }) => {
   const src = (f: string) => readFileSync(join(HERE, '..', 'src', 'data', f), 'utf8');
   const updated = Object.fromEntries(
     [...src('constants.ts').matchAll(/^\s*'?([a-z-]+)'?: '(\d{4}-\d{2}-\d{2})',/gm)].map((m) => [m[1], m[2]]),
@@ -82,7 +82,7 @@ test('Domains menu is left-aligned and sorted by last update', async ({ page }) 
   expect(expected.length).toBeGreaterThan(2);
 
   await page.goto(`${BASE_URL}/about`);
-  await navLink(page, /^Domains/).hover();
+  await navLink(page, /^Explore/).hover();
   const items = page.getByRole('menuitem');
   await expect(items.first()).toBeVisible();
   const names = (await items.evaluateAll((els) => els.map((el) => el.querySelector('span')?.textContent ?? ''))).map(

@@ -20,7 +20,7 @@ const ROUTES = [
   '/', '/directory', '/directory?domain=oncology', '/directory?domain=biosecurity', '/discovery',
   '/context', '/about', '/contact', '/privacy', '/terms', '/jobs', '/open-calls', '/founders',
   '/founders/markets', '/founders/architectures', '/founders/tech', '/founders/dead-valley',
-  '/events', '/news', '/data',
+  '/events', '/news', '/data', '/research', '/research/imaging-datasets', '/insights', '/opportunities',
 ];
 // Retired persona URLs (including /patient) render the standalone 404 page,
 // which intentionally has no header or shared page grid.

@@ -84,7 +84,7 @@ test('no element carries a Tailwind class that another class on it overrides', a
 
   // States that only exist after interaction: header dropdowns and the mobile menu.
   await page.goto(`${BASE_URL}/about`, { waitUntil: 'networkidle' });
-  for (const name of [/^Domains/, /^Founder Toolkit/]) {
+  for (const name of [/^Explore/, /^Founder Toolkit/]) {
     await page.locator('header nav').getByRole('link', { name }).hover();
     await expect(page.getByRole('menu')).toHaveCount(1);
     conflicts.push(...(await collect(page, `/about + ${name.source}`)));

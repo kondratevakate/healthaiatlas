@@ -15,6 +15,8 @@ import { MedicalTourismHub } from '@/components/medical-tourism';
 import { ProcessMiningHub } from '@/components/process-mining';
 import { OncologyHub } from '@/components/oncology';
 import { AiLifeSciencesHub } from '@/components/ai-life-sciences';
+import { ImagingDatasetsHub } from '@/components/imaging-datasets';
+import { localImaging } from '@/data/imagingDatasets';
 import { BiosecurityHub } from '@/components/biosecurity';
 import { DigicoreHub } from '@/components/digicore';
 import { SuggestActions } from '@/components/shared/SuggestActions';
@@ -219,6 +221,9 @@ const Directory = () => {
         )}
         {activeDomainId === 'ai-life-sciences' && (
           <div className="mb-16"><AiLifeSciencesHub /></div>
+        )}
+        {localImaging && activeDomainId === 'imaging-datasets' && (
+          <div className="mb-16"><ImagingDatasetsHub /></div>
         )}
         {activeDomainId === 'biosecurity' && (
           <div className="mb-16"><BiosecurityHub /></div>

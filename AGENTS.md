@@ -22,6 +22,10 @@ Read it before starting work; when an item changes state, update it in the same 
 - **Static build.** `npm run build` emits `frontend/dist/` — served by nginx on EC2. SPA fallback is handled at the nginx layer, not in the app.
 - **Content is static.** All directory/player/claim data lives in `frontend/src/data/*.ts`. No database or API yet.
 
+## Local imaging dataset research
+
+For MRI or other imaging dataset searches, start with [Imaging Datasets](docs/imaging-datasets.md) and the local imaging-datasets skill when available. Read the current imaging-discovery workspace through scripts/imaging_registry.py. The opt-in local directory shows a subset of layers. Use the full reader for research. Keep local leads out of public data and route any future publication through Zero Trust.
+
 ## Adding a new domain hub
 
 The Directory page dispatches to a per-domain hub component (`OncologyHub`, `ProcessMiningHub`, `MedicalTourismHub`, `AiLifeSciencesHub`). To add a new one:

@@ -1,6 +1,6 @@
 import { ResearchDomain } from '@/types';
 
-import { localImaging } from './imagingDatasets';
+import { imagingDomain, localImaging } from './imagingDatasets';
 export const domains: ResearchDomain[] = [
   {
     id: 'overview',
@@ -80,13 +80,7 @@ export const domains: ResearchDomain[] = [
     ],
     playerIds: [],
   },
-  ...(localImaging ? [{
-    id: 'imaging-datasets',
-    name: { en: 'Imaging Datasets', ar: 'بيانات التصوير الطبي' },
-    subtitle: { en: 'Local research registry', ar: 'سجل البحوث المحلي' },
-    color: '193 45% 31%',
-    playerIds: [],
-  }] : []),
+  ...(localImaging ? [imagingDomain] : []),
 ];
 
 export function getDomainById(id: string) {

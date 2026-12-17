@@ -34,6 +34,7 @@ export const UNA_CHAT_TIMEOUT_MS = 45_000; // abort a hung request, never hang t
 
 
 // Per-section "last updated" dates (ISO format)
+import { localImaging } from './imagingDatasets';
 export const LAST_UPDATED: Record<string, string> = {
   directory: '2026-04-22',
   discovery: '2026-05-06',
@@ -45,6 +46,7 @@ export const LAST_UPDATED: Record<string, string> = {
   'ai-life-sciences': '2026-05-08',
   biosecurity: '2026-09-13',
   digicore: '2026-11-14',
+  ...(localImaging ? { 'imaging-datasets': '2026-12-16' } : {}),
   // Last commit that changed the underlying data file — bump when the
   // listing is re-verified, not when UI code around it changes.
   jobs: '2026-05-26',
@@ -59,4 +61,5 @@ export const HUB_DOMAIN_IDS = [
   'ai-life-sciences',
   'biosecurity',
   'digicore',
+  ...(localImaging ? ['imaging-datasets' as const] : []),
 ] as const;

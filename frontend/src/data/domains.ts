@@ -1,5 +1,6 @@
 import { ResearchDomain } from '@/types';
 
+import { imagingDomain, localImaging } from './imagingDatasets';
 export const domains: ResearchDomain[] = [
   {
     id: 'overview',
@@ -79,6 +80,7 @@ export const domains: ResearchDomain[] = [
     ],
     playerIds: [],
   },
+  ...(localImaging ? [imagingDomain] : []),
 ];
 
 export function getDomainById(id: string) {

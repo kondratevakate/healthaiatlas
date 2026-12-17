@@ -67,6 +67,16 @@ function esc(s) {
     .replace(/\n+/g, ' ')
     .trim();
 }
+// Una writes her notes partly in Russian and partly as Kate's personal fit checks.
+// The public site is English-only, so a note with Cyrillic is dropped (not shipped)
+// and reported, to be translated by hand in the generated file or in the source.
+const CYRILLIC = /[\u0400-\u04FF]/;
+const droppedNotes = [];
+function publicNote(id, note) {
+  if (!CYRILLIC.test(note)) return esc(note).slice(0, 280);
+  droppedNotes.push(id);
+  return '';
+}
 
 const items = [];
 for (let i = headerIdx + 1; i < lines.length; i++) {
@@ -107,7 +117,7 @@ for (let i = headerIdx + 1; i < lines.length; i++) {
       `    region: '${mapRegion(mobility)}',\n` +
       `    category: '${category}',\n` +
       `    countdown: ${countdown},\n` +
-      `    notes: '${esc(note).slice(0, 280)}',\n` +
+      `    notes: '${publicNote(id, note)}',\n` +
       `    verifiedAt: '${new Date().toISOString().slice(0, 10)}',\n` +
       `    provenance: 'una',\n` +
       `  }`
@@ -123,3 +133,6 @@ const out =
 
 fs.writeFileSync(OUT, out);
 console.log(`WROTE ${items.length} Una-scouted open calls -> ${OUT}`);
+if (droppedNotes.length) {
+  console.warn(`WARNING: dropped ${droppedNotes.length} non-English notes (translate by hand): ${droppedNotes.join(', ')}`);
+}

@@ -53,3 +53,16 @@ describe('openCallEntries verifiedAt format', () => {
     expect(malformed, `Malformed verifiedAt: ${malformed.join(', ')}`).toEqual([]);
   });
 });
+
+// The public site is English-only. Una's scouted notes arrived partly in
+// Russian (2026-11-01) and shipped to production; the generator now drops such
+// notes, and this test keeps hand edits and other sources honest too.
+describe('openCallEntries public text', () => {
+  it('no entry text contains Cyrillic', () => {
+    const cyrillic = /[\u0400-\u04FF]/;
+    const offenders = openCallEntries
+      .filter((e) => [e.title, e.organizer, e.notes, e.audience].some((s) => s && cyrillic.test(s)))
+      .map((e) => e.id);
+    expect(offenders, `Cyrillic in public open-call text: ${offenders.join(', ')}`).toEqual([]);
+  });
+});

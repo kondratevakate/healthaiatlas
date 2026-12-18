@@ -52,11 +52,6 @@ const navLinks: NavLink[] = [
   { key: 'nav.about', path: '/about' },
 ];
 
-// Per-domain player counts for the Domains dropdown.
-const domainCounts: Record<string, number> = Object.fromEntries(
-  domains.filter((d) => d.id !== 'overview').map((d) => [d.id, d.playerIds.length]),
-);
-
 // Domain hubs in the nav, most recently updated first (LAST_UPDATED holds the
 // date the hub's data was last re-verified; ties keep the domains.ts order).
 const domainsByRecency = domains
@@ -196,7 +191,6 @@ export function Header() {
                   to: `/directory?domain=${d.id}`,
                   label: d.name[language],
                   subtitle: d.subtitle?.[language],
-                  count: domainCounts[d.id],
                 }));
               return (
                 <NavDropdown key={link.path} to={link.path} className={baseClass} label={renderLabel(link, active)}>
@@ -206,9 +200,8 @@ export function Header() {
                           to={item.to}
                           className="w-full"
                         >
-                          <span className="text-xs font-medium text-left inline-flex items-baseline gap-1.5">
+                          <span className="text-xs font-medium text-left">
                             {item.label}
-                            <CountBadge count={item.count} />
                           </span>
                           {item.subtitle && (
                             <span className="text-[10px] text-muted-foreground line-clamp-1 text-left">
@@ -315,7 +308,6 @@ export function Header() {
                     id: d.id,
                     to: `/directory?domain=${d.id}`,
                     label: d.name[language],
-                    count: domainCounts[d.id],
                   }));
                 return (
                   <div key={link.path} className="space-y-0.5">
@@ -337,10 +329,7 @@ export function Header() {
                           onClick={() => setMobileMenuOpen(false)}
                           className="block px-4 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors text-left"
                         >
-                          <span className="inline-flex items-baseline gap-1.5">
-                            {item.label}
-                            <CountBadge count={item.count} />
-                          </span>
+                          {item.label}
                         </Link>
                       ))}
                     </div>

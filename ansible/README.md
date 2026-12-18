@@ -31,6 +31,10 @@ ansible-playbook -i ansible/inventory.yml ansible/playbook.yml \
 
 Default domains in `playbook.yml` are placeholders — override with `-e` or edit `vars:` in the playbook.
 
+The staging host is **`staging.healthaiatlas.com`** — pass it as `dev_domain`
+(`-e dev_domain=staging.healthaiatlas.com`). It serves the build from `/var/www/healthaiatlas-dev/`,
+the same folder the `dev` branch deploys to.
+
 DNS must resolve `prod_domain` and `dev_domain` to the EC2 public IP before applying, otherwise the ACME http-01 challenge will fail. Verify with `dig +short <prod_domain>` first.
 
 ## After running

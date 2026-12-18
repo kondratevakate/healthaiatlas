@@ -74,7 +74,7 @@ const News = () => {
   return (
     <Layout>
       <div className="container py-12 md:py-16">
-        <PageHeader eyebrow={t('nav.news')} title={t('news.title')} subtitle={t('news.subtitle')} />
+        <PageHeader title={t('news.title')} subtitle={t('news.subtitle')} />
 
         {/* Filters — one row per question, monochrome, RTL-safe */}
         <div className="mb-8 space-y-4">

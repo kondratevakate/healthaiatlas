@@ -102,7 +102,6 @@ const Events = () => {
     <Layout>
       <div className="container py-12 md:py-16">
         <PageHeader
-          eyebrow={t('nav.events')}
           title={t('events.title')}
           subtitle={t('events.subtitle')}
         />

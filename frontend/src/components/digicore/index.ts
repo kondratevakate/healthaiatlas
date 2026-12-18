@@ -1,1 +1,0 @@
-export { DigicoreHub } from './DigicoreHub';

@@ -16,7 +16,6 @@ import { ProcessMiningHub } from '@/components/process-mining';
 import { OncologyHub } from '@/components/oncology';
 import { AiLifeSciencesHub } from '@/components/ai-life-sciences';
 import { BiosecurityHub } from '@/components/biosecurity';
-import { DigicoreHub } from '@/components/digicore';
 import { SuggestActions } from '@/components/shared/SuggestActions';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
@@ -63,7 +62,12 @@ const DOMAIN_PINS: DomainPin[] = [
 const Directory = () => {
   const { t, language } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeDomainId = searchParams.get('domain') ?? 'overview';
+  const domainParam = searchParams.get('domain') ?? 'overview';
+  // DIGICORE is no longer its own domain: its page is the 'Beating Cancer in
+  // the EU' tab inside the Oncology hub. Old links that still carry
+  // /directory?domain=digicore land on that tab.
+  const activeDomainId = domainParam === 'digicore' ? 'oncology' : domainParam;
+  const oncologyDefaultView = domainParam === 'digicore' ? 'beating-cancer' : undefined;
   const setActiveDomainId = (id: string) => {
     if (id === 'overview') setSearchParams({}, { replace: false });
     else setSearchParams({ domain: id }, { replace: false });
@@ -215,16 +219,16 @@ const Directory = () => {
           <div className="mb-16"><ProcessMiningHub /></div>
         )}
         {activeDomainId === 'oncology' && (
-          <div className="mb-16"><OncologyHub /></div>
+          <div key={oncologyDefaultView ?? 'default'} className="mb-16">
+            {/* the key remounts the hub when the legacy DIGICORE link picks a tab */}
+            <OncologyHub defaultView={oncologyDefaultView} />
+          </div>
         )}
         {activeDomainId === 'ai-life-sciences' && (
           <div className="mb-16"><AiLifeSciencesHub /></div>
         )}
         {activeDomainId === 'biosecurity' && (
           <div className="mb-16"><BiosecurityHub /></div>
-        )}
-        {activeDomainId === 'digicore' && (
-          <div className="mb-16"><DigicoreHub /></div>
         )}
 
         {/* Players Grid — hidden on overview (replaced by System Map) and on custom hub tabs */}

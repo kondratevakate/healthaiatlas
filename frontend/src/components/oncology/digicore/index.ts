@@ -1,0 +1,1 @@
+export { DigicoreTab } from './DigicoreTab';

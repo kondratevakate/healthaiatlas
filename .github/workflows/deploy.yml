@@ -56,7 +56,7 @@ jobs:
           fi
 
       - name: Deploy dist/ via rsync
-        uses: burnett01/rsync-deployments@7.0.1
+        uses: burnett01/rsync-deployments@10.0.0
         with:
           switches: -avz --delete
           path: frontend/dist/
